@@ -1,5 +1,6 @@
 // Online Java Compiler (Editor)
 // Write and run Java online using this editor.
+import java.util.*;
 
 class Node{
     int data;
@@ -23,8 +24,8 @@ class IterativeTraversal {
 
         while(true){
             if(node != null){
-                st.push(node)
-                node = node.left
+                st.push(node);
+                node = node.left;
             }else{
                 if(st.isEmpty()){
                     break;
@@ -37,6 +38,7 @@ class IterativeTraversal {
         }
         return list;
     }
+    Node root;
     
     public static void main(String[] args) {
         System.out.println("Creating tree");
