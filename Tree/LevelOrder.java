@@ -22,7 +22,7 @@ public class LevelOrder {
         Queue<Node> q = new LinkedList<>();
         q.offer(root);
 
-        while (!q.isEmpty()) { 
+        while (!q.isEmpty()) {
             int size = q.size();
             List<Integer> subList = new ArrayList<>();
             for (int i = 0; i < size; i++) {
@@ -43,6 +43,41 @@ public class LevelOrder {
         return ans;
     }
 
+    public static List<List<Integer>> levelOrder2(Node root) {
+        List<List<Integer>> res = new ArrayList<>();
+        Queue<Node> q = new LinkedList<>();
+
+        q.offer(root);
+        while(!q.isEmpty()){
+            int size = q.size();
+            List<Integer> subList = new ArrayList<>();
+            for(int i = 0;i < size ; i++){
+                Node node = q.poll();
+                if (node.left != null) {
+                    q.offer(node.left);
+                }
+
+                if (node.right != null) {
+                    q.offer(node.right);
+                }
+                subList.add(node.data);
+            }
+            res.add(subList);
+
+        }
+        return res;
+    }
+
+    public static int maxDepth(Node root){
+        if(root == null) return 0;
+
+        int l = maxDepth(root.left);
+        int r = maxDepth(root.right);
+
+        return 1 + Math.max(l,r);
+
+    }
+
     public static void main(String[] a) {
         LevelOrder tree = new LevelOrder();
 
@@ -58,7 +93,8 @@ public class LevelOrder {
         tree.root.left.left.right = new Node(5);
         tree.root.left.left.right.right = new Node(6);
 
-        System.out.println(tree.levelOrder(tree.root));
+        System.out.println(tree.levelOrder2(tree.root));
+        System.out.println(maxDepth(tree.root));
 
     }
 
